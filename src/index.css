@@ -2,69 +2,22 @@
 
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  
+  /* Custom colors for architectural feel */
+  --color-concrete-50: #f8fafc;
+  --color-concrete-100: #f1f5f9;
+  --color-concrete-200: #e2e8f0;
+  --color-concrete-800: #1e293b;
+  --color-concrete-900: #0f172a;
 
-  --color-ink: #0a0a0a;
-  --color-ink-2: #111111;
-  --color-card: #171717;
-  --color-fg: #f5f5f5;
-  --color-muted: #a3a3a3;
-  --color-line: #292929;
-  --color-lime: #c8ff00;
+  --color-safety-amber: #f59e0b;
+  --color-industrial-navy: #0f172a;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
 }
 
 body {
-  @apply bg-ink text-fg antialiased font-sans;
+  @apply bg-concrete-50 text-concrete-900 antialiased;
 }
-
-::selection { background: #c8ff00; color: #0a0a0a; }
-
-:focus-visible {
-  outline: 2px solid #c8ff00;
-  outline-offset: 3px;
-}
-
-@layer components {
-  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
-  .label { @apply font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-muted; }
-  .display { @apply font-display font-bold uppercase leading-[0.92] tracking-tight; }
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-white;
-  }
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-fg transition hover:border-lime hover:text-lime;
-  }
-}
-
-/* ---------- motion helpers ---------- */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 35s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-@keyframes ping-soft { 0% { transform: scale(1); opacity: .55; } 80%,100% { transform: scale(1.9); opacity: 0; } }
-.ping-soft { animation: ping-soft 2.2s cubic-bezier(0,0,.2,1) infinite; }
-
-@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-.float-y { animation: float-y 6s ease-in-out infinite; }
-
-@keyframes tape { from { background-position: 0 0; } to { background-position: 56px 0; } }
-.tape {
-  background: repeating-linear-gradient(-45deg, #c8ff00 0 14px, #0a0a0a 14px 28px);
-  animation: tape 2s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track, .ping-soft, .float-y, .tape { animation: none; }
-}
-
-/* custom cursor: hide native cursor only when our cursor is mounted */
-html.has-cursor, html.has-cursor * { cursor: none !important; }

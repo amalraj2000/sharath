@@ -220,7 +220,3 @@ export const competencies = [
     items: ["IS 456", "IS 875", "NBC (National Building Code)", "British Standards"]
   }
 ];
-
-// Phone number is also the WhatsApp number
-export const whatsappUrl = (text = "Hi Sharath, I saw your portfolio and would like to talk.") =>
-  `https://wa.me/${personalInfo.contact.phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
